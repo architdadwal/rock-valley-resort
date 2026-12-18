@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Menu, X, ArrowUpRight, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, Waves, Utensils, Trees, Mountain, BedDouble, Sparkles, CalendarDays, Users, Phone, Instagram, MessageCircle, Check, Play, Sun, Coffee, Car, Wifi, Tv, Wind } from 'lucide-react';
 import './style.css';
@@ -15,6 +15,7 @@ import poolTwo from './assets/pool-two.webp';
 
 const PHONE = '919602804676';
 const wa = (message) => `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+const HERO_SLIDES = [front, aerial, poolOne, poolTwo];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,8 +24,16 @@ function App() {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('2 Guests');
-  const heroSlides = [front, aerial, night, evening];
   const gallery = [front, aerial, night, evening, family, cottage, poolOne, poolTwo];
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   const openBooking = () => {
     const details = `Hello The Rock Valley Resort, I would like to enquire about a stay.${checkIn ? ` Check-in: ${checkIn}.` : ''}${checkOut ? ` Check-out: ${checkOut}.` : ''} Guests: ${guests}. Please share availability and room rates starting around ₹4,000.`;
     window.open(wa(details), '_blank', 'noopener,noreferrer');
@@ -41,7 +50,7 @@ function App() {
 
     <main id="top">
       <section className="hero">
-        <div className="hero-photo" style={{backgroundImage:`url(${heroSlides[activeSlide]})`}} />
+        <div key={activeSlide} className="hero-photo" style={{backgroundImage:`url(${HERO_SLIDES[activeSlide]})`}} />
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow light"><span className="eyebrow-line"/> A PLACE ABOVE THE EVERYDAY</div>
@@ -50,7 +59,7 @@ function App() {
           <div className="hero-actions"><a className="btn btn-cream" href="#booking">Discover your stay <ArrowUpRight size={17}/></a><a className="text-link light-link" href="#about">Explore the resort <ArrowRight size={17}/></a></div>
         </div>
         <div className="hero-side-note"><span>THE ROCK VALLEY RESORT</span><span>25°08' N · KUMBHALGARH</span></div>
-        <div className="hero-controls"><span>0{activeSlide+1} <i/> 04</span><button onClick={() => setActiveSlide((activeSlide+3)%4)} aria-label="Previous image"><ChevronLeft/></button><button onClick={() => setActiveSlide((activeSlide+1)%4)} aria-label="Next image"><ChevronRight/></button></div>
+        <div className="hero-controls"><span>0{activeSlide+1} <i/> 0{HERO_SLIDES.length}</span><button onClick={() => setActiveSlide((activeSlide+HERO_SLIDES.length-1)%HERO_SLIDES.length)} aria-label="Previous image"><ChevronLeft/></button><button onClick={() => setActiveSlide((activeSlide+1)%HERO_SLIDES.length)} aria-label="Next image"><ChevronRight/></button></div>
         <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15}/></a>
       </section>
 
