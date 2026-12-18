@@ -15,11 +15,7 @@ npm run dev
 npm run build
 ```
 
-Pushes to `main` automatically build and deploy the site to GitHub Pages:
-
-https://architdadwal.github.io/rock-valley-resort/
-
-To deploy manually, upload the contents of `dist/` to your hosting public folder (for Namecheap, usually `public_html`).
+To deploy on Vercel, import this repository and use the Vite preset. The build command is `npm run build`, and the output directory is `dist`.
 
 ## Update booking contact
 
